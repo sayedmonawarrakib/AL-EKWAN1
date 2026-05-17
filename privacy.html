@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy Policy - AL EKWAN LTD">
+    <title>Privacy Policy - AL EKWAN LTD</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a52;
+            --primary-light: #2d5a7b;
+            --accent: #d4af37;
+            --gray-100: #e9ecef;
+            --gray-300: #cbd5e1;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(26, 58, 82, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        body.dark-mode {
+            background-color: var(--primary);
+            color: var(--gray-100);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 2rem;
+        }
+
+        nav.dark-mode {
+            background: rgba(15, 36, 56, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav.dark-mode .nav-brand {
+            color: var(--accent);
+        }
+
+        .nav-brand-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .nav-link {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            margin: 0 1.5rem;
+        }
+
+        nav.dark-mode .nav-link {
+            color: var(--gray-100);
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: var(--gray-100);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-left: 1rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 100px auto 0;
+            padding: 4rem 2rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode h1 {
+            color: var(--accent);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--gray-100);
+        }
+
+        body.dark-mode h2 {
+            color: var(--accent);
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        body.dark-mode h3 {
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .last-updated {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-300);
+        }
+
+        body.dark-mode .last-updated {
+            color: var(--gray-300);
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 2rem 1rem;
+                margin-top: 80px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-brand-icon">AE</div>
+            AL EKWAN
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="index.html#about" class="nav-link">About</a></li>
+            <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+</nav>
+
+<main>
+    <h1>Privacy Policy</h1>
+    <p class="last-updated">Last Updated: May 15, 2024</p>
+
+    <h2>1. Introduction</h2>
+    <p>AL EKWAN LTD ("Company", "we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and services.</p>
+    <p>Please read this Privacy Policy carefully. If you do not agree with our policies and practices, please do not use our services.</p>
+
+    <h2>2. Information We Collect</h2>
+    <h3>A. Information You Provide</h3>
+    <ul>
+        <li>Contact information (name, email address, phone number)</li>
+        <li>Business information (company name, industry, project details)</li>
+        <li>Communication records (emails, messages, support tickets)</li>
+        <li>Payment information (processed securely through payment providers)</li>
+        <li>Any information you voluntarily provide in forms or communications</li>
+    </ul>
+
+    <h3>B. Information Automatically Collected</h3>
+    <ul>
+        <li>Browser type and version</li>
+        <li>IP address and location data</li>
+        <li>Pages visited and time spent</li>
+        <li>Device information and operating system</li>
+        <li>Cookies and tracking technologies</li>
+        <li>Referral source and traffic patterns</li>
+    </ul>
+
+    <h2>3. How We Use Your Information</h2>
+    <p>We use the collected information for various purposes:</p>
+    <ul>
+        <li>Providing and improving our services</li>
+        <li>Processing transactions and sending confirmations</li>
+        <li>Responding to your inquiries and customer support</li>
+        <li>Sending promotional materials and newsletters (with consent)</li>
+        <li>Analyzing website usage and optimizing user experience</li>
+        <li>Complying with legal obligations</li>
+        <li>Preventing fraud and ensuring security</li>
+        <li>Personalizing your experience</li>
+    </ul>
+
+    <h2>4. Disclosure of Your Information</h2>
+    <p>We may share your information in the following circumstances:</p>
+    <ul>
+        <li><strong>Service Providers:</strong> Third parties who assist us in operating our website and providing services</li>
+        <li><strong>Business Transfers:</strong> In the event of merger, acquisition, or sale of assets</li>
+        <li><strong>Legal Requirements:</strong> When required by law or to protect our legal rights</li>
+        <li><strong>With Your Consent:</strong> When you explicitly authorize sharing with specific parties</li>
+        <li><strong>Analytics Partners:</strong> To understand usage patterns and improve services</li>
+    </ul>
+
+    <h2>5. Data Security</h2>
+    <p>We implement comprehensive security measures to protect your personal information:</p>
+    <ul>
+        <li>SSL/TLS encryption for data transmission</li>
+        <li>Secure authentication protocols</li>
+        <li>Regular security audits and updates</li>
+        <li>Access controls and role-based permissions</li>
+        <li>Data backup and disaster recovery procedures</li>
+        <li>Compliance with industry security standards</li>
+    </ul>
+    <p>While we strive to protect your information, no system is completely secure. We cannot guarantee absolute security of your data.</p>
+
+    <h2>6. Cookies and Tracking Technologies</h2>
+    <p>We use cookies and similar technologies to enhance your experience:</p>
+    <ul>
+        <li><strong>Essential Cookies:</strong> Required for website functionality</li>
+        <li><strong>Performance Cookies:</strong> Analytics and usage tracking</li>
+        <li><strong>Preference Cookies:</strong> Remember your settings and choices</li>
+        <li><strong>Marketing Cookies:</strong> Track advertising performance</li>
+    </ul>
+    <p>You can control cookie settings through your browser preferences. Note that disabling cookies may limit functionality.</p>
+
+    <h2>7. Your Privacy Rights</h2>
+    <p>Depending on your location, you may have the following rights:</p>
+    <ul>
+        <li>Right to access your personal data</li>
+        <li>Right to correct inaccurate information</li>
+        <li>Right to request deletion of your data</li>
+        <li>Right to restrict processing</li>
+        <li>Right to data portability</li>
+        <li>Right to opt-out of marketing communications</li>
+        <li>Right to withdraw consent</li>
+    </ul>
+    <p>To exercise these rights, please contact us at privacy@alekwan.com</p>
+
+    <h2>8. International Data Transfers</h2>
+    <p>Your information may be transferred to, stored in, and processed in countries other than your country of residence. These countries may have data protection laws that differ from your home country.</p>
+    <p>We ensure that appropriate safeguards are in place for international transfers, including Standard Contractual Clauses and Privacy Shield mechanisms where applicable.</p>
+
+    <h2>9. Third-Party Links</h2>
+    <p>Our website may contain links to third-party websites. This Privacy Policy does not apply to external sites. We encourage you to review the privacy policies of any third-party sites before providing personal information.</p>
+
+    <h2>10. Children's Privacy</h2>
+    <p>Our services are not directed to children under 13. We do not knowingly collect personal information from children. If we become aware of such collection, we will take steps to delete the information and terminate the child's account.</p>
+
+    <h2>11. Data Retention</h2>
+    <p>We retain personal information for as long as necessary to provide our services and fulfill the purposes outlined in this policy. Retention periods vary based on the type of information and legal requirements.</p>
+    <p>You may request deletion of your information at any time, subject to legal and contractual obligations.</p>
+
+    <h2>12. GDPR Compliance (EU Residents)</h2>
+    <p>If you are in the European Union, your information is processed under GDPR. We:</p>
+    <ul>
+        <li>Obtain explicit consent for data processing</li>
+        <li>Maintain detailed processing records</li>
+        <li>Provide data processing agreements with service providers</li>
+        <li>Respect your right to object to processing</li>
+        <li>Conduct Data Protection Impact Assessments</li>
+        <li>Notify you of data breaches within 72 hours</li>
+    </ul>
+
+    <h2>13. CCPA Compliance (California Residents)</h2>
+    <p>If you are a California resident, you have rights under the California Consumer Privacy Act:</p>
+    <ul>
+        <li>Right to know what personal data is collected</li>
+        <li>Right to delete personal data</li>
+        <li>Right to opt-out of data sales</li>
+        <li>Right to non-discrimination for exercising CCPA rights</li>
+    </ul>
+
+    <h2>14. Contact Us</h2>
+    <p>If you have questions about this Privacy Policy or our privacy practices, please contact us:</p>
+    <p>
+        <strong>AL EKWAN LTD</strong><br>
+        Email: privacy@alekwan.com<br>
+        Phone: +1 (800) 123-4567<br>
+        Address: 123 Business Avenue, Tech City, TC 12345
+    </p>
+
+    <h2>15. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy periodically to reflect changes in our practices, technology, legal requirements, and other factors. We will notify you of material changes by updating the "Last Updated" date and, when required, by obtaining your consent.</p>
+    <p>Your continued use of our services after changes constitutes your acceptance of the updated Privacy Policy.</p>
+
+    <h2>16. Additional Information</h2>
+    <p>We are committed to transparency and accountability. If you believe your privacy rights have been violated, you may:</p>
+    <ul>
+        <li>File a complaint with your local data protection authority</li>
+        <li>Contact us to resolve the issue</li>
+        <li>Seek legal remedies available under applicable law</li>
+    </ul>
+</main>
+
+<footer>
+    <p>&copy; 2024 AL EKWAN LTD. All rights reserved. | <a href="index.html" style="color: var(--white);">Back to Home</a></p>
+</footer>
+
+<script>
+    const themeToggle = document.getElementById('themeToggle');
+    
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        document.querySelector('nav').classList.toggle('dark-mode');
+        themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    });
+
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        document.querySelector('nav').classList.add('dark-mode');
+        themeToggle.textContent = '☀️';
+    }
+</script>
+
+</body>
+</html>

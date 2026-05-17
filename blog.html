@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog - AL EKWAN LTD - Latest insights, tips, and updates on digital solutions, web development, and technology trends.">
+    <meta name="keywords" content="blog, web development, UI/UX design, digital solutions, technology, insights">
+    <meta name="author" content="AL EKWAN LTD">
+    <meta name="og:title" content="Blog - AL EKWAN LTD">
+    <meta name="og:description" content="Discover latest insights on web development, design, and digital transformation">
+    <meta name="og:type" content="website">
+    
+    <title>Blog - AL EKWAN LTD | Digital Solutions Insights</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231a3a52' width='100' height='100'/><text x='50' y='60' font-size='50' font-weight='bold' fill='%23d4af37' text-anchor='middle' font-family='Arial'>AE</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Main Styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a52;
+            --primary-light: #2d5a7b;
+            --primary-dark: #0f2438;
+            --accent: #d4af37;
+            --accent-light: #e5c158;
+            --secondary: #4a7c99;
+            --light: #f8f9fa;
+            --gray-100: #e9ecef;
+            --gray-200: #dee2e6;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --dark: #1e293b;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(26, 58, 82, 0.1);
+            --shadow-lg: 0 20px 60px rgba(26, 58, 82, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--gray-700);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background-color: var(--primary-dark);
+            color: var(--gray-100);
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 2rem;
+        }
+
+        nav.dark-mode {
+            background: rgba(15, 36, 56, 0.95);
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        nav.dark-mode .nav-brand {
+            color: var(--accent);
+        }
+
+        .nav-brand-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        nav.dark-mode .nav-link {
+            color: var(--gray-100);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--gray-100);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        nav.dark-mode .theme-toggle {
+            background: var(--primary-light);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            background: var(--primary);
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(26, 58, 82, 0.3);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        nav.dark-mode .menu-toggle {
+            color: var(--accent);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .blog-hero {
+            margin-top: 80px;
+            min-height: 50vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .blog-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .blog-hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .blog-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .blog-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* ==================== SEARCH & FILTER ==================== */
+        .blog-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .search-bar {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.9rem 1.2rem 0.9rem 3rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--gray-700);
+        }
+
+        body.dark-mode .search-bar input {
+            background: var(--primary-light);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--gray-100);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .search-bar::before {
+            content: '🔍';
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--gray-200);
+            background: var(--white);
+            color: var(--gray-700);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .filter-tag {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: var(--primary-light);
+            color: var(--gray-100);
+        }
+
+        .filter-tag:hover,
+        .filter-tag.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== BLOG GRID ==================== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .blog-article {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid var(--gray-100);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        body.dark-mode .blog-article {
+            background: var(--primary-light);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .blog-article:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .blog-featured-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-featured-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0);
+            transition: var(--transition);
+        }
+
+        .blog-article:hover .blog-featured-image::after {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            font-size: 0.85rem;
+            padding: 0 1.5rem;
+            padding-top: 1.5rem;
+        }
+
+        .blog-date {
+            color: var(--accent);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .blog-category {
+            background: var(--light);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: capitalize;
+        }
+
+        body.dark-mode .blog-category {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent);
+        }
+
+        .blog-reading-time {
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body.dark-mode .blog-reading-time {
+            color: var(--gray-400);
+        }
+
+        .blog-content {
+            padding: 0 1.5rem 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-article h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 1rem 0 0.8rem;
+            line-height: 1.4;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .blog-article h2 {
+            color: var(--accent);
+        }
+
+        .blog-article:hover h2 {
+            color: var(--accent);
+        }
+
+        .blog-excerpt {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        body.dark-mode .blog-excerpt {
+            color: var(--gray-300);
+        }
+
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        body.dark-mode .blog-footer {
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .author-info h4 {
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        body.dark-mode .author-info h4 {
+            color: var(--accent);
+        }
+
+        .author-info p {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin: 0;
+        }
+
+        body.dark-mode .author-info p {
+            color: var(--gray-400);
+        }
+
+        .read-more-btn {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .read-more-btn:hover {
+            gap: 1rem;
+        }
+
+        /* ==================== PAGINATION ==================== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            align-items: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--gray-300);
+            background: var(--white);
+            color: var(--gray-700);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        body.dark-mode .page-btn {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: var(--primary-light);
+            color: var(--gray-100);
+        }
+
+        .page-btn:hover,
+        .page-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* ==================== FEATURED POST ==================== */
+        .featured-post {
+            grid-column: span 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: linear-gradient(135deg, rgba(26, 58, 82, 0.95) 0%, rgba(45, 90, 123, 0.95) 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .featured-image {
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--white);
+        }
+
+        .featured-content {
+            padding: 2.5rem;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: fit-content;
+            margin-bottom: 1rem;
+        }
+
+        .featured-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .featured-content p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .featured-link:hover {
+            gap: 1rem;
+        }
+
+        /* ==================== SIDEBAR ==================== */
+        .blog-sidebar {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .blog-sidebar-box {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--gray-100);
+        }
+
+        body.dark-mode .blog-sidebar-box {
+            background: var(--primary-light);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .blog-sidebar-box h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        body.dark-mode .blog-sidebar-box h3 {
+            color: var(--accent);
+        }
+
+        .recent-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .recent-post {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .recent-post {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .recent-post:last-child {
+            border-bottom: none;
+        }
+
+        .recent-post:hover {
+            padding-left: 1.5rem;
+        }
+
+        .recent-post h4 {
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        body.dark-mode .recent-post h4 {
+            color: var(--accent);
+        }
+
+        .recent-post-date {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        body.dark-mode .recent-post-date {
+            color: var(--gray-400);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ==================== SCROLL TO TOP ==================== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--accent);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 500;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .scroll-to-top.show {
+            display: flex;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .blog-sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-post {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0.8rem 1rem;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                gap: 0;
+                padding: 2rem;
+                box-shadow: var(--shadow);
+            }
+
+            nav.dark-mode .nav-menu {
+                background: var(--primary-light);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-link {
+                padding: 1rem 0;
+                border-bottom: 1px solid var(--gray-100);
+            }
+
+            .blog-hero {
+                margin-top: 70px;
+                min-height: auto;
+                padding: 2rem;
+            }
+
+            .blog-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .blog-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-bar {
+                min-width: 100%;
+            }
+
+            .category-filter {
+                justify-content: center;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 2rem 1.5rem;
+            }
+
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-image {
+                height: 250px;
+            }
+
+            .scroll-to-top {
+                bottom: 1rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-hero h1 {
+                font-size: 2rem;
+            }
+
+            main {
+                padding: 1.5rem 1rem;
+            }
+
+            .blog-grid {
+                gap: 1.5rem;
+            }
+
+            .blog-controls {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <div class="nav-brand-icon">AE</div>
+                AL EKWAN
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+                <a href="index.html#contact" class="nav-cta">Get Started</a>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BLOG HERO SECTION -->
+    <section class="blog-hero">
+        <div class="blog-hero-content">
+            <h1>Our Blog</h1>
+            <p>Insights, tips, and updates on web development, design, and digital transformation</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- SEARCH & FILTERS -->
+        <div class="blog-controls">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search articles...">
+            </div>
+            <div class="category-filter">
+                <button class="filter-tag active" data-category="all">All</button>
+                <button class="filter-tag" data-category="web-development">Web Dev</button>
+                <button class="filter-tag" data-category="design">Design</button>
+                <button class="filter-tag" data-category="tutorial">Tutorial</button>
+                <button class="filter-tag" data-category="news">News</button>
+            </div>
+        </div>
+
+        <!-- FEATURED POST -->
+        <div class="featured-post">
+            <div class="featured-image">📱</div>
+            <div class="featured-content">
+                <span class="featured-badge">Featured</span>
+                <h2>The Future of Web Development: 2024 Trends and Beyond</h2>
+                <p>Explore the cutting-edge technologies shaping web development in 2024, from AI-powered tools to advanced frameworks and architectural patterns.</p>
+                <div class="featured-meta">
+                    <span>📅 May 20, 2024</span>
+                    <span>👤 John Smith</span>
+                    <span>⏱️ 8 min read</span>
+                </div>
+                <a href="#" class="featured-link">Read Full Article →</a>
+            </div>
+        </div>
+
+        <!-- BLOG GRID -->
+        <div class="blog-sidebar">
+            <div>
+                <div class="blog-grid" id="blogGrid">
+                    <!-- Blog articles will be generated by JavaScript -->
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <aside class="blog-sidebar-box">
+                <h3>Recent Posts</h3>
+                <div class="recent-posts">
+                    <div class="recent-post">
+                        <h4>Advanced JavaScript Patterns for 2024</h4>
+                        <p class="recent-post-date">May 18, 2024</p>
+                    </div>
+                    <div class="recent-post">
+                        <h4>UI/UX Design: Creating User-Centric Solutions</h4>
+                        <p class="recent-post-date">May 15, 2024</p>
+                    </div>
+                    <div class="recent-post">
+                        <h4>Building Scalable Web Applications</h4>
+                        <p class="recent-post-date">May 12, 2024</p>
+                    </div>
+                    <div class="recent-post">
+                        <h4>SEO Best Practices for Modern Websites</h4>
+                        <p class="recent-post-date">May 10, 2024</p>
+                    </div>
+                    <div class="recent-post">
+                        <h4>Cloud Infrastructure: A Beginner's Guide</h4>
+                        <p class="recent-post-date">May 8, 2024</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AL EKWAN LTD</h3>
+                <p>Professional digital solutions for modern businesses. Transforming ideas into reality with innovation and excellence.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">UI/UX Design</a></li>
+                    <li><a href="#">SEO Optimization</a></li>
+                    <li><a href="#">Branding</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: hello@alekwan.com<br>
+                Phone: +1 (800) 123-4567<br>
+                Address: 123 Business Avenue, Tech City, TC 12345</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 AL EKWAN LTD. All rights reserved. | <a href="privacy.html" style="color: rgba(255,255,255,0.8);">Privacy</a> | <a href="terms.html" style="color: rgba(255,255,255,0.8);">Terms</a></p>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button class="scroll-to-top" id="scrollToTop" title="Back to top">↑</button>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Main JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // ==================== DARK MODE ====================
+        const themeToggle = document.getElementById('themeToggle');
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            document.querySelector('nav').classList.toggle('dark-mode');
+            themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('nav').classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+
+        // ==================== NAVIGATION ====================
+        const nav = document.querySelector('nav');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        // Sticky Navigation
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ==================== BLOG DATA ====================
+        const blogPosts = [
+            {
+                id: 1,
+                title: "Advanced JavaScript Patterns for Modern Development",
+                excerpt: "Master advanced JavaScript patterns including closures, promises, async/await, and design patterns that will elevate your coding skills.",
+                category: "web-development",
+                date: "May 18, 2024",
+                author: "John Smith",
+                authorInitial: "JS",
+                readTime: 10,
+                image: "💻"
+            },
+            {
+                id: 2,
+                title: "UI/UX Design Principles: Creating User-Centric Solutions",
+                excerpt: "Learn the fundamental principles of UI/UX design and how to create interfaces that users love and find intuitive.",
+                category: "design",
+                date: "May 15, 2024",
+                author: "Sarah Johnson",
+                authorInitial: "SJ",
+                readTime: 7,
+                image: "🎨"
+            },
+            {
+                id: 3,
+                title: "Building Scalable Web Applications from Ground Zero",
+                excerpt: "Comprehensive guide to architecting scalable web applications, from database design to deployment strategies.",
+                category: "web-development",
+                date: "May 12, 2024",
+                author: "Michael Chen",
+                authorInitial: "MC",
+                readTime: 12,
+                image: "🏗️"
+            },
+            {
+                id: 4,
+                title: "SEO Best Practices for Modern Websites",
+                excerpt: "Improve your website's search engine rankings with proven SEO strategies, optimization techniques, and tools.",
+                category: "news",
+                date: "May 10, 2024",
+                author: "Emma Davis",
+                authorInitial: "ED",
+                readTime: 8,
+                image: "📊"
+            },
+            {
+                id: 5,
+                title: "Getting Started with React: A Beginner's Tutorial",
+                excerpt: "Step-by-step tutorial to learn React from basics to building your first interactive web application.",
+                category: "tutorial",
+                date: "May 8, 2024",
+                author: "David Wilson",
+                authorInitial: "DW",
+                readTime: 15,
+                image: "⚛️"
+            },
+            {
+                id: 6,
+                title: "Cloud Infrastructure: From Basics to Production",
+                excerpt: "Learn cloud computing fundamentals, deployment strategies, and best practices for hosting your applications.",
+                category: "web-development",
+                date: "May 6, 2024",
+                author: "Lisa Anderson",
+                authorInitial: "LA",
+                readTime: 11,
+                image: "☁️"
+            },
+            {
+                id: 7,
+                title: "Responsive Web Design: Mobile-First Approach",
+                excerpt: "Master responsive design techniques that ensure your websites look perfect on all devices and screen sizes.",
+                category: "design",
+                date: "May 4, 2024",
+                author: "James Brown",
+                authorInitial: "JB",
+                readTime: 9,
+                image: "📱"
+            },
+            {
+                id: 8,
+                title: "API Development Best Practices",
+                excerpt: "Build robust, secure, and scalable APIs following industry best practices and design patterns.",
+                category: "web-development",
+                date: "May 2, 2024",
+                author: "Rachel Green",
+                authorInitial: "RG",
+                readTime: 10,
+                image: "🔌"
+            },
+            {
+                id: 9,
+                title: "The Ultimate Guide to Web Performance Optimization",
+                excerpt: "Optimize your website's performance with techniques for faster loading times and better user experience.",
+                category: "tutorial",
+                date: "April 30, 2024",
+                author: "Tom Harris",
+                authorInitial: "TH",
+                readTime: 13,
+                image: "⚡"
+            }
+        ];
+
+        // ==================== BLOG DISPLAY ====================
+        const blogGrid = document.getElementById('blogGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterTags = document.querySelectorAll('.filter-tag');
+        const pagination = document.getElementById('pagination');
+
+        let currentPage = 1;
+        const postsPerPage = 6;
+        let filteredPosts = [...blogPosts];
+
+        function renderBlogPosts() {
+            blogGrid.innerHTML = '';
+            const startIndex = (currentPage - 1) * postsPerPage;
+            const endIndex = startIndex + postsPerPage;
+            const postsToShow = filteredPosts.slice(startIndex, endIndex);
+
+            postsToShow.forEach((post, index) => {
+                const article = document.createElement('div');
+                article.className = 'blog-article';
+                article.setAttribute('data-aos', 'fade-up');
+                article.setAttribute('data-aos-delay', (index * 100).toString());
+                article.innerHTML = `
+                    <div class="blog-featured-image">${post.image}</div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">📅 ${post.date}</span>
+                            <span class="blog-category">${post.category.replace('-', ' ')}</span>
+                            <span class="blog-reading-time">⏱️ ${post.readTime} min</span>
+                        </div>
+                        <h2>${post.title}</h2>
+                        <p class="blog-excerpt">${post.excerpt}</p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <div class="author-avatar">${post.authorInitial}</div>
+                                <div class="author-info">
+                                    <h4>${post.author}</h4>
+                                    <p>Author</p>
+                                </div>
+                            </div>
+                            <button class="read-more-btn">Read More →</button>
+                        </div>
+                    </div>
+                `;
+                blogGrid.appendChild(article);
+            });
+
+            // Reinitialize AOS for new elements
+            AOS.refresh();
+        }
+
+        function renderPagination() {
+            pagination.innerHTML = '';
+            const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const button = document.createElement('button');
+                button.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                button.textContent = i;
+                button.addEventListener('click', () => {
+                    currentPage = i;
+                    renderBlogPosts();
+                    renderPagination();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                pagination.appendChild(button);
+            }
+        }
+
+        function filterPosts() {
+            const searchTerm = searchInput.value.toLowerCase();
+            let selectedCategory = 'all';
+
+            filterTags.forEach(tag => {
+                if (tag.classList.contains('active')) {
+                    selectedCategory = tag.getAttribute('data-category');
+                }
+            });
+
+            filteredPosts = blogPosts.filter(post => {
+                const matchesSearch = post.title.toLowerCase().includes(searchTerm) || 
+                                    post.excerpt.toLowerCase().includes(searchTerm);
+                const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            currentPage = 1;
+            renderBlogPosts();
+            renderPagination();
+        }
+
+        // Search functionality
+        searchInput.addEventListener('input', filterPosts);
+
+        // Filter functionality
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                filterTags.forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+                filterPosts();
+            });
+        });
+
+        // Initial render
+        renderBlogPosts();
+        renderPagination();
+
+        // ==================== SCROLL TO TOP ====================
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>

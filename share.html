@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AL EKWAN LTD - Professional Digital Solutions for Modern Businesses">
+    <meta name="keywords" content="web development, digital solutions, UI/UX design">
+    
+    <!-- Open Graph Meta Tags for Social Sharing -->
+    <meta property="og:title" content="AL EKWAN LTD - Professional Digital Solutions">
+    <meta property="og:description" content="Transform your business with cutting-edge digital solutions. Web Development, Design, SEO & More.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.alekwan.com">
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect fill='%231a3a52' width='1200' height='630'/%3E%3Ctext x='600' y='315' font-size='80' font-weight='bold' fill='%23d4af37' text-anchor='middle' dominant-baseline='middle' font-family='Arial'%3EAL EKWAN%3C/text%3E%3C/svg%3E">
+    
+    <title>Share AL EKWAN LTD - Professional Digital Solutions</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a52;
+            --primary-light: #2d5a7b;
+            --accent: #d4af37;
+            --gray-100: #e9ecef;
+            --gray-200: #dee2e6;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .forwarded-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-700);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        .forwarded-icon {
+            font-size: 1.2rem;
+        }
+
+        /* ==================== SHARE CARD ==================== */
+        .share-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(26, 58, 82, 0.15);
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .share-card:hover {
+            box-shadow: 0 20px 60px rgba(26, 58, 82, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Card Header/Image */
+        .share-card-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .share-card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .share-card-image-icon {
+            position: relative;
+            z-index: 2;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Card Content */
+        .share-card-content {
+            padding: 1.5rem;
+        }
+
+        .share-company-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .share-logo-box {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(26, 58, 82, 0.15);
+        }
+
+        .share-company-info h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+            font-weight: 700;
+        }
+
+        .share-company-info p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        /* Website URL */
+        .share-url {
+            background: var(--gray-100);
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .share-url a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .share-url a:hover {
+            color: var(--accent);
+        }
+
+        .share-url-icon {
+            font-size: 1rem;
+        }
+
+        /* Time */
+        .share-timestamp {
+            text-align: right;
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* ==================== ACTIONS ==================== */
+        .share-actions {
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .visit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+
+        .visit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(26, 58, 82, 0.3);
+        }
+
+        .copy-btn {
+            background: var(--gray-100);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+            color: var(--white);
+            border-color: #10b981;
+        }
+
+        /* ==================== SOCIAL SHARE ==================== */
+        .social-share-section {
+            padding: 1.5rem;
+            background: var(--gray-100);
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .social-share-label {
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .social-share-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-btn.facebook {
+            background: #1877F2;
+            color: var(--white);
+        }
+
+        .social-btn.twitter {
+            background: #1DA1F2;
+            color: var(--white);
+        }
+
+        .social-btn.linkedin {
+            background: #0A66C2;
+            color: var(--white);
+        }
+
+        .social-btn.whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ==================== INFO BOX ==================== */
+        .info-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--gray-100);
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .info-box h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+            color: var(--gray-700);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .info-box li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-box li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 480px) {
+            .share-card-image {
+                height: 180px;
+                font-size: 3rem;
+            }
+
+            .share-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .social-share-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .action-btn {
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- FORWARDED LABEL -->
+        <div class="forwarded-label">
+            <span class="forwarded-icon">↪️</span>
+            <span>Forwarded</span>
+        </div>
+
+        <!-- MAIN SHARE CARD -->
+        <div class="share-card">
+            <!-- Card Image -->
+            <div class="share-card-image">
+                <div class="share-card-image-icon">🚀</div>
+            </div>
+
+            <!-- Card Content -->
+            <div class="share-card-content">
+                <!-- Company Info -->
+                <div class="share-company-logo">
+                    <div class="share-logo-box">AE</div>
+                    <div class="share-company-info">
+                        <h3>AL EKWAN LTD</h3>
+                        <p>Digital Solutions</p>
+                    </div>
+                </div>
+
+                <!-- Website URL -->
+                <div class="share-url">
+                    <a href="https://www.alekwan.com" target="_blank">
+                        <span class="share-url-icon">🌐</span>
+                        www.alekwan.com
+                    </a>
+                </div>
+
+                <!-- Timestamp -->
+                <div class="share-timestamp" id="timestamp"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="share-actions">
+                <a href="index.html" class="action-btn visit-btn">
+                    <span>🔗</span>
+                    Visit Website
+                </a>
+                <button class="action-btn copy-btn" onclick="copyLink()">
+                    <span id="copyIcon">📋</span>
+                    <span id="copyText">Copy Link</span>
+                </button>
+            </div>
+
+            <!-- Social Share -->
+            <div class="social-share-section">
+                <div class="social-share-label">Share On</div>
+                <div class="social-share-buttons">
+                    <button class="social-btn facebook" title="Share on Facebook" onclick="shareOn('facebook')">f</button>
+                    <button class="social-btn twitter" title="Share on Twitter" onclick="shareOn('twitter')">𝕏</button>
+                    <button class="social-btn linkedin" title="Share on LinkedIn" onclick="shareOn('linkedin')">in</button>
+                    <button class="social-btn whatsapp" title="Share on WhatsApp" onclick="shareOn('whatsapp')">💬</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFO BOX -->
+        <div class="info-box">
+            <h3>Why Choose AL EKWAN?</h3>
+            <ul>
+                <li>Professional Web Development & Design</li>
+                <li>15+ Years of Experience</li>
+                <li>500+ Successful Projects</li>
+                <li>24/7 Customer Support</li>
+                <li>SEO Optimized Solutions</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Set timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('timestamp').textContent = `${hours}:${minutes}`;
+        }
+
+        updateTimestamp();
+        setInterval(updateTimestamp, 1000);
+
+        // Copy Link Function
+        function copyLink() {
+            const url = 'https://www.alekwan.com';
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(() => {
+                    const btn = event.target.closest('.copy-btn');
+                    const copyIcon = document.getElementById('copyIcon');
+                    const copyText = document.getElementById('copyText');
+                    
+                    copyIcon.textContent = '✓';
+                    copyText.textContent = 'Copied!';
+                    btn.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        copyIcon.textContent = '📋';
+                        copyText.textContent = 'Copy Link';
+                        btn.classList.remove('copied');
+                    }, 2000);
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Link copied to clipboard!');
+            }
+        }
+
+        // Social Share Functions
+        function shareOn(platform) {
+            const url = 'https://www.alekwan.com';
+            const title = 'AL EKWAN LTD - Professional Digital Solutions';
+            const description = 'Transform your business with cutting-edge digital solutions. Web Development, Design, SEO & More.';
+            
+            let shareUrl = '';
+            
+            switch(platform) {
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`;
+                    break;
+                case 'linkedin':
+                    shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`;
+                    break;
+            }
+            
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+            }
+        }
+
+        // Smooth scroll animation
+        window.addEventListener('load', () => {
+            document.querySelector('.share-card').style.animation = 'slideIn 0.5s ease-out';
+        });
+
+        // Add animation keyframe
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>

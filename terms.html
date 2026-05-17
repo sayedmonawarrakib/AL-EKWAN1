@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Terms & Conditions - AL EKWAN LTD">
+    <title>Terms & Conditions - AL EKWAN LTD</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a52;
+            --primary-light: #2d5a7b;
+            --accent: #d4af37;
+            --gray-100: #e9ecef;
+            --gray-300: #cbd5e1;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        body.dark-mode {
+            background-color: var(--primary);
+            color: var(--gray-100);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 2rem;
+        }
+
+        nav.dark-mode {
+            background: rgba(15, 36, 56, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav.dark-mode .nav-brand {
+            color: var(--accent);
+        }
+
+        .nav-brand-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .nav-link {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            margin: 0 1.5rem;
+        }
+
+        nav.dark-mode .nav-link {
+            color: var(--gray-100);
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: var(--gray-100);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-left: 1rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 100px auto 0;
+            padding: 4rem 2rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode h1 {
+            color: var(--accent);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--gray-100);
+        }
+
+        body.dark-mode h2 {
+            color: var(--accent);
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        body.dark-mode h3 {
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .last-updated {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-300);
+        }
+
+        body.dark-mode .last-updated {
+            color: var(--gray-300);
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 2rem 1rem;
+                margin-top: 80px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-brand-icon">AE</div>
+            AL EKWAN
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="index.html#about" class="nav-link">About</a></li>
+            <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+</nav>
+
+<main>
+    <h1>Terms & Conditions</h1>
+    <p class="last-updated">Last Updated: May 15, 2024</p>
+
+    <h2>1. Agreement to Terms</h2>
+    <p>These Terms & Conditions ("Agreement") constitute a binding agreement between you and AL EKWAN LTD ("Company", "we", "us", or "our"). By accessing and using this website and our services, you agree to comply with and be bound by these terms.</p>
+    <p>If you do not agree with any part of these terms, please do not use our services.</p>
+
+    <h2>2. Intellectual Property Rights</h2>
+    <h3>2.1 Company Intellectual Property</h3>
+    <p>All content on our website, including text, graphics, logos, images, videos, and code, is the exclusive property of AL EKWAN LTD or our licensors. This includes:</p>
+    <ul>
+        <li>Website design and layout</li>
+        <li>Original content and materials</li>
+        <li>Software, code, and systems</li>
+        <li>Trademarks and service marks</li>
+        <li>Methodologies and processes</li>
+    </ul>
+
+    <h3>2.2 User License</h3>
+    <p>We grant you a limited, non-exclusive, non-transferable license to:</p>
+    <ul>
+        <li>View and use the website for lawful purposes</li>
+        <li>Access our services as provided</li>
+        <li>Print materials for personal use only</li>
+    </ul>
+
+    <h3>2.3 Prohibited Use</h3>
+    <p>You may not:</p>
+    <ul>
+        <li>Reproduce, distribute, or transmit any content without permission</li>
+        <li>Modify, translate, or create derivative works</li>
+        <li>Use content for commercial purposes without authorization</li>
+        <li>Remove proprietary notices or disclaimers</li>
+        <li>Reverse engineer or decompile software</li>
+    </ul>
+
+    <h2>3. User Responsibilities</h2>
+    <h3>3.1 Account Responsibility</h3>
+    <p>When creating an account, you are responsible for:</p>
+    <ul>
+        <li>Providing accurate and complete information</li>
+        <li>Maintaining confidentiality of passwords</li>
+        <li>Authorizing all activities under your account</li>
+        <li>Notifying us of unauthorized use immediately</li>
+    </ul>
+
+    <h3>3.2 Prohibited Conduct</h3>
+    <p>You agree not to:</p>
+    <ul>
+        <li>Engage in illegal or fraudulent activities</li>
+        <li>Harass, threaten, or abuse others</li>
+        <li>Transmit malware or harmful code</li>
+        <li>Violate anyone's intellectual property rights</li>
+        <li>Attempt to gain unauthorized access</li>
+        <li>Spam or send unsolicited communications</li>
+        <li>Violate applicable laws or regulations</li>
+    </ul>
+
+    <h2>4. Services and Deliverables</h2>
+    <h3>4.1 Service Description</h3>
+    <p>AL EKWAN LTD provides digital solutions including web development, design, consulting, and related services as specified in individual project agreements.</p>
+
+    <h3>4.2 Project Timeline</h3>
+    <p>Project timelines are estimates and subject to:</p>
+    <ul>
+        <li>Client responsiveness and feedback</li>
+        <li>Completeness of project requirements</li>
+        <li>Scope changes or additional requests</li>
+        <li>Third-party dependencies</li>
+        <li>Unforeseen technical challenges</li>
+    </ul>
+
+    <h3>4.3 Revisions and Changes</h3>
+    <p>Included revisions are specified in your project agreement. Additional changes may incur extra fees. Scope creep beyond the original agreement will be communicated and priced separately.</p>
+
+    <h2>5. Payment Terms</h2>
+    <h3>5.1 Pricing</h3>
+    <p>All prices are in USD unless otherwise specified. Pricing is subject to applicable taxes, which will be calculated and added where required.</p>
+
+    <h3>5.2 Payment Methods</h3>
+    <p>We accept various payment methods including credit cards, bank transfers, and other methods as specified. Payment processing is handled securely through encrypted channels.</p>
+
+    <h3>5.3 Invoice and Payment Due Dates</h3>
+    <p>Invoices are payable within the period specified (typically 30 days from invoice date). Late payments may incur:</p>
+    <ul>
+        <li>Interest charges at 1.5% per month</li>
+        <li>Collection costs and legal fees</li>
+        <li>Suspension of services</li>
+    </ul>
+
+    <h3>5.4 Refund Policy</h3>
+    <p>Refunds are handled on a case-by-case basis and are generally not available once services have commenced. Disputes must be raised in writing within 7 days of invoice.</p>
+
+    <h2>6. Limitation of Liability</h2>
+    <h3>6.1 Disclaimer</h3>
+    <p>Our website and services are provided "AS IS" without warranties of any kind. We disclaim all warranties, express or implied, including:</p>
+    <ul>
+        <li>Merchantability and fitness for a particular purpose</li>
+        <li>Non-infringement of third-party rights</li>
+        <li>Accuracy and completeness of information</li>
+        <li>Uninterrupted or error-free service</li>
+    </ul>
+
+    <h3>6.2 Liability Caps</h3>
+    <p>To the fullest extent permitted by law, AL EKWAN LTD is not liable for:</p>
+    <ul>
+        <li>Indirect, incidental, or consequential damages</li>
+        <li>Lost profits, revenue, or data</li>
+        <li>Business interruption or loss of goodwill</li>
+        <li>Damages exceeding the amount paid for services</li>
+    </ul>
+
+    <h2>7. Third-Party Links and Services</h2>
+    <p>Our website may contain links to third-party websites and services. We are not responsible for:</p>
+    <ul>
+        <li>Third-party content or services</li>
+        <li>Technical issues with external sites</li>
+        <li>Privacy practices of other websites</li>
+        <li>Quality or accuracy of third-party information</li>
+    </ul>
+    <p>We recommend reviewing third-party terms and policies before using their services.</p>
+
+    <h2>8. Indemnification</h2>
+    <p>You agree to indemnify and hold harmless AL EKWAN LTD from any claims, damages, or costs arising from:</p>
+    <ul>
+        <li>Your violation of this Agreement</li>
+        <li>Your violation of applicable laws</li>
+        <li>Your infringement of third-party rights</li>
+        <li>Your use of our services or website</li>
+        <li>Content you provide or upload</li>
+    </ul>
+
+    <h2>9. Termination</h2>
+    <h3>9.1 Termination by Us</h3>
+    <p>We may terminate or suspend your account and access if you:</p>
+    <ul>
+        <li>Violate these Terms & Conditions</li>
+        <li>Fail to pay invoices</li>
+        <li>Engage in illegal or unethical conduct</li>
+        <li>Violate intellectual property rights</li>
+        <li>Pose a security risk</li>
+    </ul>
+
+    <h3>9.2 Effect of Termination</h3>
+    <p>Upon termination:</p>
+    <ul>
+        <li>Your access will be immediately revoked</li>
+        <li>You remain liable for outstanding payments</li>
+        <li>We may retain data as required by law</li>
+        <li>Certain provisions survive termination</li>
+    </ul>
+
+    <h2>10. Modifications to Terms</h2>
+    <p>We reserve the right to modify these Terms & Conditions at any time. Changes will be effective upon posting to the website. Your continued use constitutes acceptance of modified terms.</p>
+    <p>We will provide notice of material changes through email or prominent website notification.</p>
+
+    <h2>11. Governing Law and Jurisdiction</h2>
+    <p>These Terms & Conditions are governed by and construed in accordance with the laws of the jurisdiction where AL EKWAN LTD operates, without regard to conflict of law principles.</p>
+    <p>You agree to submit to the exclusive jurisdiction of courts located in that jurisdiction for any disputes arising from this Agreement.</p>
+
+    <h2>12. Dispute Resolution</h2>
+    <h3>12.1 Good Faith Negotiation</h3>
+    <p>Before initiating legal proceedings, parties agree to attempt good faith resolution of disputes through negotiation.</p>
+
+    <h3>12.2 Mediation</h3>
+    <p>If negotiation fails, parties may pursue non-binding mediation to resolve disputes before litigation.</p>
+
+    <h3>12.3 Arbitration (if applicable)</h3>
+    <p>Certain disputes may be resolved through binding arbitration rather than court proceedings, as permitted under applicable law.</p>
+
+    <h2>13. Confidentiality</h2>
+    <p>During our engagement, you may share confidential business information. We agree to:</p>
+    <ul>
+        <li>Maintain confidentiality of your information</li>
+        <li>Use it solely for providing services</li>
+        <li>Protect it with reasonable security measures</li>
+        <li>Not disclose to third parties without consent</li>
+    </ul>
+
+    <h2>14. Warranties and Representations</h2>
+    <h3>14.1 Your Representations</h3>
+    <p>You represent and warrant that:</p>
+    <ul>
+        <li>You have the authority to enter this Agreement</li>
+        <li>You own or control all content provided</li>
+        <li>Content does not infringe third-party rights</li>
+        <li>Your use complies with all laws</li>
+    </ul>
+
+    <h3>14.2 Our Warranties</h3>
+    <p>We warrant that:</p>
+    <ul>
+        <li>Services will be performed professionally</li>
+        <li>We have the right to provide services</li>
+        <li>We will comply with applicable laws</li>
+    </ul>
+
+    <h2>15. Entire Agreement</h2>
+    <p>This Agreement, along with any referenced policies and individual project agreements, constitutes the entire agreement between you and AL EKWAN LTD regarding the use of our services and website.</p>
+
+    <h2>16. Severability</h2>
+    <p>If any provision of this Agreement is found to be unenforceable, that provision will be modified to the minimum extent necessary to make it enforceable, and the remaining provisions will remain in full force and effect.</p>
+
+    <h2>17. Waiver</h2>
+    <p>The failure to enforce any provision does not constitute a waiver of that provision or the right to enforce it at a later time.</p>
+
+    <h2>18. Contact Information</h2>
+    <p>For questions about these Terms & Conditions, contact us:</p>
+    <p>
+        <strong>AL EKWAN LTD</strong><br>
+        Email: legal@alekwan.com<br>
+        Phone: +1 (800) 123-4567<br>
+        Address: 123 Business Avenue, Tech City, TC 12345
+    </p>
+</main>
+
+<footer>
+    <p>&copy; 2024 AL EKWAN LTD. All rights reserved. | <a href="index.html" style="color: var(--white);">Back to Home</a></p>
+</footer>
+
+<script>
+    const themeToggle = document.getElementById('themeToggle');
+    
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        document.querySelector('nav').classList.toggle('dark-mode');
+        themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    });
+
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        document.querySelector('nav').classList.add('dark-mode');
+        themeToggle.textContent = '☀️';
+    }
+</script>
+
+</body>
+</html>
